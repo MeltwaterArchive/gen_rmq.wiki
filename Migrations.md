@@ -2,14 +2,13 @@
 
 ## `0.*` -> `1.0.0`
 
-Since version `1.0.0` we have updated [`amqp`][amqp] dependency to version `1.0.3`. 
-This might require couple of extra migration steps before fully incorporating
-it to your application.
+Since version `1.0.0` we have updated the [`amqp`][amqp] dependency to version `1.0.3`. 
+This might require a couple of extra migration steps outlined below.
 
 ### Disable `lager`
 
 Some of the `amqp` [dependencies][lager_amqp] have started using `lager` as a logging framework. This will
-result in `lager` application being started in your elixir node and logging to certain files.
+result in the `lager` application being started in your elixir node and logging to certain files.
 
 If you do not use `lager`, you can simply disable it by updating your application config:
 
@@ -21,7 +20,7 @@ config :lager,
   error_logger_whitelist: [Logger.ErrorHandler]
 ~~~
 
-Check more regarding lager and elixir support [here][lager_elixir].
+More information regarding lager and elixir support [here][lager_elixir].
 
 ### Solve `ranch` conflicts
 
